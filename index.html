@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <div id="ui">
+      <p class="instrucciones-text">
+        Puede navegar el mapa utilizando los botones de avanzar y retroceder. Al
+        llegar a cada uno de los puntos, se desplegarán fotografías que muestran
+        el estado actual de la zona.
+      </p>
+      <div class="navegacion-cont">
+        <button class="btn btn-anterio">←</button>
+        <button class="btn btn-siguiente">→</button>
+      </div>
+     
+    </div>
+    <div class="init-window">
+      <div class="init-wrapper">
+        <h1 class="titulo">La Amazonía en peligro</h1>
+        <p class="sumario">
+          En un sobrevuelo realizado por EL TIEMPO, se identificaron diversas
+          zonas del Meta, Caquetá y Guaviare que han sido afectadas por la
+          deforestación, quemas de bosque nativo y construcción de carreteras
+          ilegales. A través de este mapa puede recrear el recorrido que se hizo
+          por la zona y ver el estado actual de cada uno de los puntos.
+        </p>
+        <div class="btn-entrar">Iniciar recorrido</div>
+      </div>
+    </div>
+
+    <div class="nota-cont oculto">
+      <div class="boton-nota"></div>
+      <div class="nota-wrapper">
+        <h2 class="titulo-nota">‘La Amazonía es nuestra bomba climática’</h2>
+        <p class="sumario-nota">
+          Minería ilegal, 17 grupos armados y el drástico aumento de las vías
+          ilegales afectan esta zona del país.
+        </p>
+        <div class="autor-nota">
+          <p class="nombre-nota">Andres Orlando Zambrano Diaz</p>
+          <p class="cargo-nota">Periodísta EL TIEMPO</p>
+        </div>
+        <div class="cuerpo-cont">
+          <p class="cuerpo-nota">
+            Desde el aire, el mar verde que es la Amazonía colombiana se ve
+            interrumpido por profundas islas negras o manchas grises que muestran
+            la siempre creciente deforestación que afecta a este territorio; pero
+            desde hace una década, el panorama se complica porque se ha llenado de
+            algo así como pequeños hilos, llenos de curvas y a veces rectas, que
+            conectan o dividen el paisaje y que no son otra cosa que centenares de
+            kilómetros de vías y carreteras ilegales.
+          </p>
+          <p class="cuerpo-nota">
+            Esos caminos, construidos sin ninguna planificación, son el síntoma de
+            un mal mayor y eso es lo que la Fundación para Conservación y el
+            Desarrollo Sostenible (FCDS) quiso mostrar en un sobrevuelo de casi
+            cuatro horas por ese enorme territorio, para hacer un llamado de
+            urgencia sobre la realidad de la Amazonía colombiana.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nota-cont nota-2 oculto">
+      <div class="boton-nota"></div>
+      <div class="nota-wrapper">
+        <h2 class="titulo-nota">‘La Amazonía es nuestra bomba climática’</h2>
+        <p class="sumario-nota">
+          Minería ilegal, 17 grupos armados y el drástico aumento de las vías
+          ilegales afectan esta zona del país.
+        </p>
+        <div class="autor-nota">
+          <p class="nombre-nota">Andres Orlando Zambrano Diaz</p>
+          <p class="cargo-nota">Periodísta EL TIEMPO</p>
+        </div>
+        <div class="cuerpo-cont">
+          <p class="cuerpo-nota">
+            Desde el aire, el mar verde que es la Amazonía colombiana se ve
+            interrumpido por profundas islas negras o manchas grises que muestran
+            la siempre creciente deforestación que afecta a este territorio; pero
+            desde hace una década, el panorama se complica porque se ha llenado de
+            algo así como pequeños hilos, llenos de curvas y a veces rectas, que
+            conectan o dividen el paisaje y que no son otra cosa que centenares de
+            kilómetros de vías y carreteras ilegales.
+          </p>
+          <p class="cuerpo-nota">
+            Esos caminos, construidos sin ninguna planificación, son el síntoma de
+            un mal mayor y eso es lo que la Fundación para Conservación y el
+            Desarrollo Sostenible (FCDS) quiso mostrar en un sobrevuelo de casi
+            cuatro horas por ese enorme territorio, para hacer un llamado de
+            urgencia sobre la realidad de la Amazonía colombiana.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+      <div class="lightbox-overlay"></div>
+      <div class="lightbox-content">
+        <img id="lightbox-img" src="" />
+        <button id="lightbox-close">✕</button>
+      </div>
+    </div>
+
+
+    <script src="
+https://cdn.jsdelivr.net/npm/maplibre-gl@5.21.0/dist/maplibre-gl.min.js
+"></script>
+    <link
+      href="
+https://cdn.jsdelivr.net/npm/maplibre-gl@5.21.0/dist/maplibre-gl.min.css
+"
+      rel="stylesheet"
+    />
+    <script src="js/recorrido.js"></script>
+    <script src="js/mapa.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

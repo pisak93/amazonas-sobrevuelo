@@ -1,0 +1,226 @@
+:root {
+    --color-primario: #FFECC9; 
+    --color-secundario: #314E31;
+    --color-resalte: #FCBA3D; 
+    --color-terciario: #E4FDC1; 
+    --color-acento: #F4B4AC; 
+    --color-extra: #AFD37F; 
+    --delay-puntos: 3s;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#map{
+    width: 100%;
+    height: 100vh;
+}
+#ui{
+    position: fixed;
+    top: 0px;
+    left:0px;
+    z-index: 1;
+ width: 100%;
+ height: 100%;
+}
+#ui .instrucciones-text{
+
+    width: 200px;
+    background-color: var(--color-primario);
+    padding: 10px;
+    color: var(--color-secundario);
+}
+#ui .navegacion-cont{
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    position: absolute;
+    width: 100px;
+    top: 20px;
+}
+canvas.maplibregl-canvas {
+    filter: grayscale(0.4) hue-rotate(332deg);
+}
+.marcador-mapa{
+    width: 18px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    background-color: #17171799;
+    border-radius: 50%;
+    border: 1px solid #ffd21f;
+    cursor: pointer;
+    transition: width 0.3s ease-in-out !important;
+    transition-delay: 0 !important;
+}
+.marcador-mapa::before{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px;
+    aspect-ratio: 1 / 1;
+    background-color: #ffd21f;
+    border-radius: 50%;
+
+}
+.marcador-mapa.activo {
+ 
+   z-index: 10;
+    width: 40px;
+  
+    transition: width 0.3s ease-in-out !important;
+    transition-delay: var(--delay-puntos) !important;
+}
+.marcador-animado svg{
+display: none;
+}
+.marcador-animado div{
+transform-origin: center center;
+    will-change: transform;
+    transition: transform 0.1s linear;
+    background: url(../img/avion.svg) center no-repeat;
+    width: 60px;
+    height: 50px;
+}
+.init-window{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to bottom, #0004, #000a), url(../img/0/01.jpg);
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+   
+}
+.init-wrapper{
+    width: 90%;
+    max-width: 800px;
+    background-color: var(--color-secundario);
+    padding: 30px;
+    color: var(--color-primario);
+}
+.init-wrapper .titulo{
+    text-align: center;
+    margin-bottom: 30px;
+}
+.init-wrapper .sumario{
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.3;
+    max-width: 520px;
+    margin: 0 auto;
+}
+.init-wrapper .btn-entrar{
+   
+    margin: 30px auto 0 auto;
+    padding: 10px 20px;
+    background-color: var(--color-secundario);
+    color: var(--color-resalte);
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+    width: fit-content;
+}
+.nota-cont{
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 50%;
+    max-width: 400px;
+    background-color: var(--color-primario);
+    height: 100vh;
+    padding: 20px;
+    transition: 0.3s ease-in-out;
+    z-index: 3;
+  
+}
+.nota-cont.oculto{
+    transform: translateX(100%);
+    z-index: 2;
+    
+}
+.nota-wrapper{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    height: 100%;
+}
+.boton-nota{
+    content: "";
+    position: absolute;
+    top: 200px;
+    left: -30px;
+    width: 30px;
+    height: 50px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    background-color: var(--color-primario);
+    box-shadow: -3px 3px 2px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: 0.1s ease-in-out;
+
+}
+.boton-nota:hover{
+    width: 40px;
+    left: -40px;
+    background-color: var(--color-resalte);
+}
+.nota-2 .boton-nota{
+   top: 260px;
+}
+
+/*LIGHTBOX*/
+.lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 999;
+    opacity: 0;
+    transition: 0.3s 0.1s opacity ease-in-out;
+  }
+  
+ 
+  
+  .lightbox-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+  }
+  
+  .lightbox-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .lightbox img {
+    width: 100vw; 
+    height: 100vh;
+    object-fit: cover;
+  }
+  
+  #lightbox-close {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    aspect-ratio: 1/1;
+    font-size: 30px;
+  }
